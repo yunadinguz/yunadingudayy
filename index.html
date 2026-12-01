@@ -96,43 +96,8 @@
   flex-shrink: 0;
   filter: drop-shadow(0 0 5px rgba(160, 220, 255, 0.8));
 }
-/* Dải hạt kim cương xếp dọc hai bên */
-.frame-side-diamonds {
-  position: absolute;
-  top: 96px;
-  bottom: 96px;
-  width: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-}
-.frame-side-diamonds.left { left: 16px; }
-.frame-side-diamonds.right { right: 16px; }
-.side-diamond {
-  background: #ffffff;
-  transform: rotate(45deg);
-  flex-shrink: 0;
-  box-shadow: 0 0 4px rgba(160, 220, 255, 0.7);
-}
-/* Kích cỡ to ở giữa và thu nhỏ dần về 2 đầu chuẩn 100% ảnh mẫu */
-.side-diamond.d-t1 { width: 2.2px; height: 2.2px; opacity: 0.65; }
-.side-diamond.d-t2 { width: 3.4px; height: 3.4px; opacity: 0.8; }
-.side-diamond.d-t3 { width: 4.6px; height: 4.6px; opacity: 0.9; }
-.side-diamond.d-mid { width: 6.2px; height: 6.2px; opacity: 1; }
 
-/* 4 Ngôi sao ở 4 góc */
-.frame-star-corner {
-  position: absolute;
-  pointer-events: none;
-  filter: drop-shadow(0 0 6px rgba(160, 220, 255, 0.85));
-}
-.frame-star-corner.top-left { top: 4px; left: 6px; width: 62px; height: 62px; }
-.frame-star-corner.top-right { top: 4px; right: 14px; width: 24px; height: 95px; }
-.frame-star-corner.bottom-left { bottom: 4px; left: 14px; width: 24px; height: 95px; }
-.frame-star-corner.bottom-right { bottom: 4px; right: 6px; width: 62px; height: 62px; }
-
-/* DÂY TREO NGÔI SAO PHÁT SÁNG Ở TRÊN ĐỈNH (Tự co giãn thông minh) */
+/* DÂY TREO NGÔI SAO */
 .hanging-garlands {
   position: absolute;
   top: 12px;
@@ -260,40 +225,25 @@
   100% { opacity: 0; transform: translate3d(-125vw, 92vh, 0) rotate(150deg) scaleX(0.2); }
 }
 
-/* ========================================================
+/* =====================
    1. KHUNG INTRO
-   ======================================================== */
+   ===================== */
 .intro-box {
   position: relative;
   z-index: 10;
   text-align: center;
-  width: min(425px, 93vw);
-  padding: 44px 20px 44px;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
-  clip-path: polygon(
-    6% 8%, 12% 8%, 12% 4.5%, 18% 4.5%,
-    28% 2.2%, 40% 1.4%, 50% 1.2%, 60% 1.4%, 72% 2.2%,
-    82% 4.5%, 88% 4.5%, 88% 8%, 94% 8%,
-    94% 92%, 88% 92%, 88% 95.5%, 82% 95.5%,
-    72% 97.8%, 60% 98.6%, 50% 98.8%, 40% 98.6%, 28% 97.8%,
-    18% 95.5%, 12% 95.5%, 12% 92%, 6% 92%
-  );
-  -webkit-clip-path: polygon(
-    6% 8%, 12% 8%, 12% 4.5%, 18% 4.5%,
-    28% 2.2%, 40% 1.4%, 50% 1.2%, 60% 1.4%, 72% 2.2%,
-    82% 4.5%, 88% 4.5%, 88% 8%, 94% 8%,
-    94% 92%, 88% 92%, 88% 95.5%, 82% 95.5%,
-    72% 97.8%, 60% 98.6%, 50% 98.8%, 40% 98.6%, 28% 97.8%,
-    18% 95.5%, 12% 95.5%, 12% 92%, 6% 92%
-  );
+  width: min(420px, 92vw);
+  padding: 10px 16px;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  box-shadow: none !important;
   opacity: 0;
   transform: translateY(20px) scale(0.96);
   animation: revealContent 1s cubic-bezier(0.16, 1, 0.3, 1) 0.85s forwards;
 }
-
 @keyframes revealContent {
   to {
     opacity: 1;
@@ -319,7 +269,7 @@
   to { opacity: 0; transform: scale(0.96) translateY(25px); filter: blur(8px); }
 }
 
-/* Hiệu ứng mảnh tuyết vỡ vụn và rơi ào xuống */
+/* Hiệu ứng mảnh tuyết vỡ */
 .shatter-flake {
   position: absolute;
   color: #ffffff;
@@ -344,11 +294,13 @@
 }
 
 .intro-moon {
-  font-size: clamp(16px, 4vw, 21px);
-  color: #e0f2fe;
-  margin-bottom: 3px;
-  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.8));
+  font-size: clamp(18px, 4.5vw, 24px);
   display: inline-block;
+  margin-bottom: 2px;
+  background: linear-gradient(180deg, #ffffff 30%, #d8ecfa 65%, #6ea8db 100%);
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 0 3px #8ec3f2) drop-shadow(0 1px 5px rgba(74, 137, 194, 0.6));
 }
 
 .intro-title {
@@ -364,21 +316,28 @@
 
 /* 2. CHỮ WINTER SERENADE */
 .intro-winter {
-  font-size: clamp(1.85rem, 6.8vw, 2.65rem);
+  font-family: 'Cinzel Decorative', serif !important;
+  font-size: clamp(2.1rem, 7.8vw, 2.85rem);
+  font-weight: 900 !important;
   letter-spacing: 4px;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  /* Bóng blur */
-  text-shadow: 0 0 8px #00e5ff, 0 0 18px #0077ff, 0 0 26px #023e8c, 0 2px 5px rgba(0, 12, 35, 0.95);
+  background: linear-gradient(180deg, #ffffff 35%, #d8ecfa 70%, #6ea8db 100%);
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 0 3px #8ec3f2) drop-shadow(0 1px 5px rgba(74, 137, 194, 0.6));
+  display: block;
 }
 
 .intro-serenade {
-  font-size: clamp(2.3rem, 8.4vw, 3.35rem);
-  letter-spacing: 2.5px;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  /* Bóng blur */
-  text-shadow: 0 0 9px #00e5ff, 0 0 20px #0077ff, 0 0 30px #023e8c, 0 2px 6px rgba(0, 12, 35, 0.95);
+  font-family: 'Cinzel Decorative', serif !important;
+  font-size: clamp(2.5rem, 9.4vw, 3.5rem);
+  font-weight: 900 !important;
+  letter-spacing: 3px;
+  background: linear-gradient(180deg, #ffffff 35%, #d8ecfa 70%, #6ea8db 100%);
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  /* Thu hẹp phạm vi loang gọn gàng ôm sát viền chữ */
+  filter: drop-shadow(0 0 4px #8ec3f2) drop-shadow(0 1px 6px rgba(74, 137, 194, 0.6));
+  display: block;
 }
 
 .intro-divider {
@@ -386,44 +345,48 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin: 6px auto 8px;
+  margin: 8px auto 12px;
   width: 55%;
 }
 .intro-divider::before, .intro-divider::after {
   content: "";
   flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.6), transparent);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #7eb8e8, transparent);
+  box-shadow: 0 0 4px #7eb8e8;
 }
 .intro-divider span {
-  font-size: 10px;
-  color: #00e5ff;
-  text-shadow: 0 0 8px #00e5ff;
+  font-size: 13px;
+  color: #ffffff;
+  text-shadow: 0 0 4px #7eb8e8;
 }
 
 .intro-sub {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 0.82rem;
-  color: #f0f8ff;
-  line-height: 1.5;
-  margin: 0 auto 8px;
-  max-width: 86%;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+  font-size: 0.88rem;
+  color: #1a3c61;
+  line-height: 1.6;
+  margin: 0 auto 10px;
+  max-width: 90%;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
 }
+
 .intro-body-text {
-  font-size: 0.8rem;
-  color: #ffffff;
-  line-height: 1.55;
+  font-size: 0.86rem;
+  color: #1a3c61;
+  line-height: 1.65;
   margin: 0 auto;
-  max-width: 86%;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+  max-width: 90%;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
 }
-.intro-body-text p { margin: 3px 0; }
+.intro-body-text p { margin: 4px 0; }
 .intro-body-text b { 
-  color: #ffffff; 
-  font-weight: 800; 
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 10px #00e5ff; 
+  font-family: var(--serif);
+  font-weight: 800;
+  color: #123d68;
+  text-shadow: 0 0 3px #8ec3f2, 0 0 5px rgba(110, 168, 219, 0.45);
+  font-size: 0.95rem;
 }
 
 /* 3. KHỐI LỤC GIÁC */
@@ -837,15 +800,32 @@ white-space: nowrap;
 .app-shell{width:min(540px,100%);height:92vh;margin:auto;background:#f5faff;border-radius:30px 30px 0 0;overflow:hidden;position:relative;box-shadow:0 -15px 45px rgba(0,0,0,.22);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .app-view.show .app-shell{transform:translateY(0)}
 .app-scroll{overflow-y:auto;flex:1;padding-bottom:90px}
-.app-close{
-  position:absolute; z-index:20; top:12px; right:12px; left:auto;
-  width:36px; height:36px; border:0; border-radius:50%;
-  background:rgba(255,255,255,.95); color:#1e293b; font-size:22px; line-height:1;
-  display:flex; align-items:center; justify-content:center;
-  box-shadow:0 2px 8px rgba(0,0,0,.12); cursor:pointer;
-  transition:transform .2s, background .2s;
+.app-close {
+  position: absolute !important;
+  z-index: 25 !important;
+  top: 14px !important;
+  left: 14px !important;
+  right: auto !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: none !important;
+  color: #1e293b !important;
+  font-size: 17px !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+  cursor: pointer !important;
+  padding: 0 0 1px 0 !important;
+  transition: transform 0.2s, background 0.2s !important;
 }
-.app-close:hover{ background:#ffffff; transform:scale(1.08); }
+.app-close:hover {
+  background: #ffffff !important;
+  transform: scale(1.08) !important;
+}
 .app-hero{position:relative}.app-hero img{display:block;width:100%;height:310px;object-fit:cover;border-radius:0 0 28px 28px}
 
 .app-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1149,11 +1129,11 @@ white-space: nowrap;
 }
 .spotify-modal.show .spotify-card { transform: scale(1); }
 .spotify-close {
-  position:absolute; top:12px; right:12px; z-index:10;
-  width:36px; height:36px; border:0; border-radius:50%;
-  background:rgba(255,255,255,.95); color:#1e293b; font-size:22px; line-height:1;
+  position:absolute; top:14px; right:14px; z-index:10;
+  width:28px; height:28px; border:0; border-radius:50%;
+  background:rgba(255,255,255,.95); color:#1e293b; font-size:17px; line-height:1;
   display:flex; align-items:center; justify-content:center;
-  box-shadow:0 2px 8px rgba(0,0,0,.12); cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,.1); cursor:pointer;
   transition:transform .2s, background .2s;
 }
 .spotify-close:hover { background:#ffffff; transform:scale(1.08); }
@@ -1400,24 +1380,27 @@ white-space: nowrap;
 .badge.diep-khuc::after { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent); animation: holoLight 1.5s infinite linear; }
 @keyframes holoLight { 100% { left: 200%; } }
 
-/* Hòm thư */
-.mail-tabs { display: flex; border-bottom: 1px solid #dcebf5; margin-bottom: 10px; }
-.mail-tab { flex: 1; text-align: center; padding: 10px 5px; font-weight: 700; color: #8797a9; cursor: pointer; border-bottom: 3px solid transparent; transition: .2s; position: relative; font-size: 0.9rem; }
-.mail-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
-.mail-tab-dot { position: absolute; top: 6px; right: 15%; width: 8px; height: 8px; background: #e53e3e; border-radius: 50%; display: none; }
-.mail-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-bottom: 1px solid #dcebf5; cursor: pointer; transition: .2s; background: #fff; }
-#adminMailTitle { font-family: var(--serif); font-weight: 700; }
-.mail-title { font-family: var(--serif); font-weight: 700; color: var(--navy); font-size: 0.95rem; margin-bottom: 4px; }
-#mDetailTitle { font-family: var(--serif); font-weight: 700; }
-.mail-item.unread { background: #f5faff; font-weight: bold; }
-.mail-item.active-mail { background: #eaf5ff; border-left: 4px solid var(--blue); }
-.mail-dot { width: 8px; height: 8px; background: #e53e3e; border-radius: 50%; display: inline-block; margin-right: 4px; opacity: 0; }
-.mail-item.unread .mail-dot { opacity: 1; }
-.mail-title { color: var(--navy); font-size: 0.95rem; margin-bottom: 4px; }
-.mail-sender { color: #8797a9; font-size: 0.8rem; font-weight: normal; }
-.mail-content-view { background: #f5faff; border: 1px solid #dcebf5; border-radius: 12px; padding: 16px; margin-top: 15px; text-align: left; font-size: 0.9rem; line-height: 1.6; display: none; }
+/* Hòm thư thông báo */
+.mail-sub-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px; }
+.mail-mark-all { font-size: 0.82rem; color: #476a8d; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.mail-mark-all:hover { color: var(--blue); }
+.mail-card { background: #ffffff; border: 1px solid #dceaf5; border-radius: 18px; margin-bottom: 10px; transition: all 0.25s ease; overflow: hidden; box-shadow: 0 2px 8px rgba(3,62,140,0.03); }
+.mail-card.unread { background: #f6fbff; border-color: #badcf7; }
+.mail-header-click { padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.mail-top-row { display: flex; justify-content: space-between; align-items: center; }
+.mail-title { font-family: var(--serif); font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+.mail-status-tag { font-size: 0.72rem; color: #e53e3e; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+.mail-status-tag::before { content: "•"; font-size: 1.1rem; line-height: 0; }
+.mail-sender { color: #8797a9; font-size: 0.78rem; }
+.mail-card-body { display: none; padding: 10px 14px 10px; border-top: 1px dashed #dceaf5; background: #fafcff; font-size: 0.86rem; line-height: 1.5; color: var(--navy); white-space: pre-wrap; word-break: break-word; animation: fadeInView 0.25s ease; }
+.mail-admin-actions { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e1edf7; }
+.mail-btn-action { border: 0; background: #edf5fc; color: #214e76; padding: 6px 14px; border-radius: 14px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.mail-btn-action:hover { background: #dceaf5; }
+.mail-btn-action.del { background: #fee2e2; color: #dc2626; }
+.mail-btn-action.del:hover { background: #fecaca; }
+.mail-card.open .mail-card-body { display: block; }
 
-/* GIAO DIỆN BÌNH LUẬN MỚI */
+/* GIAO DIỆN BÌNH LUẬN */
 .cmt-box-wrapper { background: #ffffff; border: 1px solid #cfe2f1; border-radius: 18px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; margin-top: 6px; box-shadow: 0 2px 8px rgba(3,62,140,0.03); }
 .cmt-textarea { border: none; outline: none; resize: none; background: transparent; font-family: var(--sans); font-size: 0.88rem; color: var(--navy); padding: 4px 0; max-height: 120px; width: 100%; }
 .cmt-action-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; padding-top: 4px; border-top: 1px solid #f0f6fb; }
@@ -1832,7 +1815,6 @@ body.modal-open #snow-container { display: none !important; }
     flex-direction: row !important;
     align-items: baseline !important;
     flex-wrap: nowrap !important;
-     !important;
     line-height: 1.2 !important;
     margin-top: 0 !important;
 }
@@ -1846,12 +1828,12 @@ body.modal-open #snow-container { display: none !important; }
 }
 
 .glass-close, .close-modal {
-  position:absolute; top:12px; right:12px; z-index:100;
-  width:36px; height:36px; padding:0 0 2px; border:0; border-radius:50%;
-  background:rgba(255,255,255,.95); color:#1e293b; font-size:22px; line-height:1;
-  display:flex; align-items:center; justify-content:center;
-  box-shadow:0 2px 8px rgba(0,0,0,.12); cursor:pointer;
-  transition:transform .2s, background .2s;
+  position: absolute; top: 16px; right: 16px; z-index: 100;
+  width: 28px; height: 28px; padding: 0 0 1px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.95); color: #1e293b; font-size: 17px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1); cursor: pointer;
+  transition: transform .2s, background .2s;
 }
 .glass-close:hover, .close-modal:hover { background:#ffffff; transform:scale(1.08); }
 .glass-close:active, .close-modal:active { transform:scale(.92); }
@@ -1921,33 +1903,6 @@ body.modal-open #snow-container { display: none !important; }
   <div class="rising-dust" style="left: 89%; animation-duration: 8.8s; animation-delay: 4.7s; --drift-x: -20px;"></div>
   <div class="rising-dust" style="left: 95%; animation-duration: 7.4s; animation-delay: 1.5s; --drift-x: 12px;"></div>
 
-  <!-- CÁC HẠT BỤI TĨNH TO NHỎ PHỦ KHẮP NỀN -->
-  <div class="static-dust-speck small" style="top: 11%; left: 20%;"></div>
-  <div class="static-dust-speck medium" style="top: 16%; left: 33%;"></div>
-  <div class="static-dust-speck small" style="top: 13%; right: 22%;"></div>
-  <div class="static-dust-speck large" style="top: 19%; right: 12%;"></div>
-  <div class="static-dust-speck small" style="top: 25%; left: 14%;"></div>
-  <div class="static-dust-speck medium" style="top: 29%; left: 27%;"></div>
-  <div class="static-dust-speck small" style="top: 31%; right: 32%;"></div>
-  <div class="static-dust-speck medium" style="top: 35%; right: 15%;"></div>
-  
-  <div class="static-dust-speck small" style="top: 45%; left: 12%;"></div>
-  <div class="static-dust-speck large" style="top: 48%; left: 25%;"></div>
-  <div class="static-dust-speck small" style="top: 43%; right: 19%;"></div>
-  <div class="static-dust-speck medium" style="top: 52%; right: 28%;"></div>
-  <div class="static-dust-speck small" style="top: 58%; left: 18%;"></div>
-  <div class="static-dust-speck small" style="top: 64%; right: 14%;"></div>
-  <div class="static-dust-speck medium" style="top: 61%; right: 24%;"></div>
-
-  <div class="static-dust-speck large" style="top: 71%; left: 11%;"></div>
-  <div class="static-dust-speck small" style="top: 76%; left: 29%;"></div>
-  <div class="static-dust-speck medium" style="top: 73%; right: 21%;"></div>
-  <div class="static-dust-speck small" style="top: 79%; right: 11%;"></div>
-  <div class="static-dust-speck small" style="top: 84%; left: 22%;"></div>
-  <div class="static-dust-speck medium" style="top: 87%; left: 35%;"></div>
-  <div class="static-dust-speck small" style="top: 89%; right: 25%;"></div>
-  <div class="static-dust-speck large" style="top: 92%; right: 38%;"></div>
-
 <!-- KHUNG VIỀN TỐI GIẢN -->
   <div class="intro-minimal-frame">
     <!-- Cạnh trên: đường thẳng + cụm 3 kim cương lồng nhau -->
@@ -1990,25 +1945,7 @@ body.modal-open #snow-container { display: none !important; }
 
 <!-- NỘI DUNG CHỮ INTRO: KHUNG CỔ ĐIỂN -->
   <div class="intro-box">
-    <!-- SVG CHỈ VẼ ĐƯỜNG CHỈ VIỀN ĐÔI TRẮNG ÁNH BẠC CỔ TÍCH CHẠY SÁT MÉP KÍNH -->
-    <svg class="intro-frame-svg" viewBox="0 0 400 580" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="frameLineWhite" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-          <stop offset="50%" stop-color="#bce7ff" stop-opacity="0.7"/>
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95"/>
-        </linearGradient>
-      </defs>
-
-      <!-- Viền ngoài sắc sảo chạy theo hình cắt kính -->
-      <path d="M 24,46 H 48 V 26 H 72 C 110,8 290,8 328,26 H 352 V 46 H 376 V 534 H 352 V 554 H 328 C 290,572 110,572 72,554 H 48 V 534 H 24 Z"
-            fill="none" stroke="url(#frameLineWhite)" stroke-width="2"/>
-
-      <!-- Đường chỉ đôi bên trong thanh thoát chuẩn 100% Ảnh 1 -->
-      <path d="M 32,54 H 56 V 34 H 80 C 116,17 284,17 320,34 H 344 V 54 H 368 V 526 H 344 V 546 H 320 C 284,563 116,563 80,546 H 56 V 526 H 32 Z"
-            fill="none" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1.2"/>
-    </svg>
-
+    
     <div class="intro-moon">𝄞</div>
     <div class="intro-title">
       <span class="intro-winter">WINTER</span>
@@ -2313,11 +2250,11 @@ body.modal-open #snow-container { display: none !important; }
 
 <div id="r21Modal" class="custom-modal"><div class="modal-box" id="r21Box"><h2>🔐 Giấc Mộng Đóng Băng</h2><p style="color:var(--text);font-size:.86rem">Thần chú để phá vỡ phong ấn là gì?</p><input id="r21Input" type="password" placeholder="Nhập câu thần chú..."><p id="r21Error" style="color:#e53e3e;font-weight:600;display:none;margin-top:8px;font-size:.85rem">Băng vẫn chưa tan... Bạn có muốn truyền thêm hơi ấm không?</p><div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button class="modal-primary" onclick="verifyR21()">Phá băng</button><button class="pill-btn reset" onclick="closeModal('r21Modal')">Hủy</button></div></div></div>
 
-<!-- Modal Định Mệnh Mới -->
+<!-- Modal Định Mệnh -->
 <div id="destinyModal" class="custom-modal">
-  <div class="modal-box" style="width: min(400px, 94%); min-height: auto; padding: 46px 16px 14px; display: flex; flex-direction: column; justify-content: center;">
-<button class="glass-close" onclick="currentDestinyTimeout.forEach(clearTimeout); closeModal('destinyModal')">×</button>
-<h2 class="gradient-title" style="margin-bottom: 5px;">⊹ Giao Phó Định Mệnh ⊹</h2>
+  <div class="modal-box" style="width: min(400px, 94%); min-height: auto; padding: 16px 16px 14px; display: flex; flex-direction: column; justify-content: center;">
+    <button class="glass-close" onclick="currentDestinyTimeout.forEach(clearTimeout); closeModal('destinyModal')">×</button>
+    <h2 class="gradient-title" style="margin: 0 0 6px 0; line-height: 28px;">⊹ Giao Phó Định Mệnh ⊹</h2>
     <div id="destinyContent" style="width: 100%;">
     </div>
   </div>
@@ -2354,25 +2291,16 @@ body.modal-open #snow-container { display: none !important; }
 
 <!-- Modal Hòm Thư -->
 <div id="mailboxModal" class="custom-modal">
-  <div class="modal-box" style="width: min(500px, 94%); max-height: 80vh; display: flex; flex-direction: column;">
+  <div class="modal-box" style="width: min(500px, 94%); max-height: 85vh; display: flex; flex-direction: column; padding: 16px;">
     <button class="glass-close" onclick="closeModal('mailboxModal')">×</button>
-    <h2 style="margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">Hòm Thư</h2>
+    <h2 class="gradient-title" style="margin: 0 0 10px 0; line-height: 28px; text-align: center;">⊹ Hòm Thư ⊹</h2>
     
-<div class="mail-tabs">
-      <div class="mail-tab active" id="tab-sys-mail" onclick="switchMailTab('system')">Thư Hệ Thống<div class="mail-tab-dot" id="dot-sys-mail"></div></div>
-      <div class="mail-tab" id="tab-char-mail" onclick="switchMailTab('character')">Thư Nhân Vật<div class="mail-tab-dot" id="dot-char-mail"></div></div>
+    <div class="mail-sub-header">
+      <span class="mail-mark-all" onclick="markAllMailsAsRead()">Đánh dấu tất cả đã đọc</span>
+      <div id="adminMailTools"></div>
     </div>
     
-    <div style="display:flex; justify-content:space-between; margin-bottom: 10px;" id="adminMailTools"></div>
-    
-    <div style="flex: 1; overflow-y: auto; max-height: 35vh; border: 1px solid #dcebf5; border-radius: 12px; padding: 5px; text-align: left;" id="mailList"></div>
-    
-<div id="mailDetail" class="mail-content-view">
-      <h3 id="mDetailTitle" style="color:var(--blue); margin: 0 0 5px;"></h3>
-      <div style="font-size: 0.8rem; color: #8797a9; margin-bottom: 10px;"><span id="mDetailSender"></span> • <span id="mDetailTime"></span></div>
-      <div id="mDetailBody" style="color: var(--navy); white-space: pre-wrap;"></div>
-      <div id="mDetailAction" style="margin-top:15px; text-align:center; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;"></div>
-    </div>
+    <div style="flex: 1; overflow-y: auto; max-height: 65vh; padding-right: 2px; text-align: left;" id="mailList"></div>
   </div>
 </div>
 
@@ -2491,7 +2419,7 @@ body.modal-open #snow-container { display: none !important; }
 <!-- Modal Chọn Phiên Bản ggAI -->
 <div id="ggListModal" class="custom-modal">
   <div class="modal-box" style="width: min(380px, 94%); padding: 22px;">
-    <button class="close-modal" style="width: 34px; height: 34px; border-radius: 50%; background: #f0f7ff; border: 1px solid #dcebf5; display: flex; align-items: center; justify-content: center; top: 12px; right: 12px; font-size: 22px; padding: 0; padding-bottom: 2px;" onclick="closeModal('ggListModal')">×</button>
+    <button class="close-modal" onclick="closeModal('ggListModal')">×</button>
     
     <!-- Tiêu đề & Chú thích -->
     <h2 class="gradient-title" style="margin-bottom: 6px; font-size: 1.25rem;">Ngã Rẽ Vận Mệnh</h2>
@@ -4056,22 +3984,78 @@ applyFilters();
 document.getElementById("list-top-anchor")?.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-// HÀM TỰ ĐỘNG TỔNG HỢP TẤT CẢ TAG CỦA NHÂN VẬT ĐỂ ĐƯA VÀO NÚT LỌC
+// HÀM TỰ ĐỘNG XẾP TAG
 function renderTagFilterMenu() {
   const menu = document.getElementById("tagFilterMenu");
   if (!menu) return;
+
+  // 1. Gom tất cả tag không trùng lặp
   const tagSet = new Set();
   CHARS.forEach(c => {
-    if (Array.isArray(c.tags)) {
-      c.tags.forEach(t => tagSet.add(t));
+    if (Array.isArray(c.tags)) c.tags.forEach(t => tagSet.add(t));
+  });
+
+  // 2. Tính bề ngang chuẩn xác  
+const maxMenuWidth = Math.min(340, window.innerWidth * 0.88);
+  const availableWidth = maxMenuWidth - 24 - 18; 
+  const gap = 6;
+
+  // 3. Đo đạc độ dài từng tag
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  ctx.font = "600 12px 'Mulish', sans-serif";
+  const measureTag = (txt) => Math.ceil(ctx.measureText(txt).width) + 26; // 24px padding + 2px viền
+
+  let unplaced = [
+    { text: "Tất cả", isAll: true, width: measureTag("Tất cả") },
+    ...Array.from(tagSet).sort().map(t => ({ text: t, isAll: false, width: measureTag(t) }))
+  ];
+
+  // 4. Thuật toán gom hàng
+  const packedTags = [];
+  while (unplaced.length > 0) {
+    let currentLineRemaining = availableWidth;
+
+    // Lấy tag đầu tiên của hàng
+    let first = unplaced.shift();
+    packedTags.push(first);
+    currentLineRemaining -= (first.width + gap);
+
+    // Dò tìm trong tất cả các tag còn lại
+    let found = true;
+    while (found && currentLineRemaining > 30) {
+      found = false;
+      let bestIdx = -1;
+      let maxFitWidth = -1;
+
+      for (let i = 0; i < unplaced.length; i++) {
+        let tagW = unplaced[i].width;
+        if (tagW <= currentLineRemaining && tagW > maxFitWidth) {
+          maxFitWidth = tagW;
+          bestIdx = i;
+        }
+      }
+
+      // Nếu tìm thấy tag vừa -> lấp vào hàng
+      if (bestIdx !== -1) {
+        let fitTag = unplaced.splice(bestIdx, 1)[0];
+        packedTags.push(fitTag);
+        currentLineRemaining -= (fitTag.width + gap);
+        found = true;
+      }
+    }
+  }
+
+  // 5. Render danh sách tag đã được lấp đầy khít khao
+  let html = `<div style="width:100%;font-size:0.75rem;font-weight:700;color:#033E8C;margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid #e1edf7;">DANH SÁCH HASHTAG</div>`;
+  packedTags.forEach(item => {
+    if (item.isAll) {
+      html += `<span class="tag" style="background:#033E8C;color:#fff;font-weight:700;" onclick="filterTag(''); document.getElementById('tagFilterMenu').classList.remove('show');">Tất cả</span>`;
+    } else {
+      html += `<span class="tag" onclick="filterTag('${escapeHtml(item.text)}'); document.getElementById('tagFilterMenu').classList.remove('show');">${escapeHtml(item.text)}</span>`;
     }
   });
 
-  let html = `<div style="width:100%;font-size:0.75rem;font-weight:700;color:#033E8C;margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid #e1edf7;">DANH SÁCH HASHTAG</div>`;
-  html += `<span class="tag" style="background:#033E8C;color:#fff;font-weight:700;" onclick="filterTag(''); document.getElementById('tagFilterMenu').classList.remove('show');">Tất cả</span>`;
-  Array.from(tagSet).sort().forEach(tag => {
-    html += `<span class="tag" onclick="filterTag('${escapeHtml(tag)}'); document.getElementById('tagFilterMenu').classList.remove('show');">${escapeHtml(tag)}</span>`;
-  });
   menu.innerHTML = html;
 }
 
@@ -4310,23 +4294,24 @@ function closeAppDetail(){
   }
 }
 
-  async function loadMiniComments(id){
-  let {data}=await db.from("comments").select("*").eq("char_id",id).order("created_at",{ascending:true});
-  data=await attachProfiles(data);
-  // Lọc chuẩn xác bình luận gốc (chấp nhận cả null, chuỗi rỗng và chuỗi 'null')
-  const roots=(data||[]).filter(x => !x.parent_id || x.parent_id === 'null' || x.parent_id === '' || x.parent_id === 'undefined');
-  const cEl=document.getElementById("ccount-"+id); if(cEl) cEl.textContent=(data||[]).length;
-  const el=document.getElementById("mini-list-"+id);
-  if(el) el.innerHTML=roots.map(x=>commentHTML(x,data||[])).join("")||`<div style="text-align:center;color:#99a7b6;font-size:.75rem;padding:10px">Chưa có bình luận.</div>`;
+async function fetchCharComments(id) {
+  let { data } = await db.from("comments").select("*").eq("char_id", id).order("created_at", { ascending: true });
+  data = await attachProfiles(data);
+  const roots = (data || []).filter(x => !x.parent_id || x.parent_id === 'null' || x.parent_id === '');
+  return { roots, data };
+}
+
+async function loadMiniComments(id){
+  const { roots, data } = await fetchCharComments(id);
+  const cEl = document.getElementById("ccount-" + id); if (cEl) cEl.textContent = data.length;
+  const el = document.getElementById("mini-list-" + id);
+  if (el) el.innerHTML = roots.map(x => commentHTML(x, data)).join("") || `<div style="text-align:center;color:#99a7b6;font-size:.75rem;padding:10px">Chưa có bình luận.</div>`;
   refreshUserBadges();
 }
 
 async function loadAppComments(id){
-  let {data}=await db.from("comments").select("*").eq("char_id",id).order("created_at",{ascending:true});
-  data=await attachProfiles(data);
-  // Lọc chuẩn xác bình luận gốc (chấp nhận cả null, chuỗi rỗng và chuỗi 'null')
-  const roots=(data||[]).filter(x => !x.parent_id || x.parent_id === 'null' || x.parent_id === '' || x.parent_id === 'undefined');
-  document.getElementById("appComments").innerHTML=`<div class="comment-scroll">${roots.map(x=>commentHTML(x,data||[])).join("")||`<div style="text-align:center;color:#99a7b6;padding:15px">Chưa có bình luận.</div>`}</div>`;
+  const { roots, data } = await fetchCharComments(id);
+  document.getElementById("appComments").innerHTML = `<div class="comment-scroll">${roots.map(x => commentHTML(x, data)).join("") || `<div style="text-align:center;color:#99a7b6;padding:15px">Chưa có bình luận.</div>`}</div>`;
   refreshUserBadges();
 }
 
@@ -4547,115 +4532,114 @@ let allMails = [];
 let readMails = [];
 let currentMailTab = 'system';
 
-// 1. HÀM CẬP NHẬT CHẤM ĐỎ VÀ SỐ LƯỢNG THƯ CHƯA ĐỌC
-function getNewItems() {
-    if(!currentUser) return { titles: [] };
-    try {
-        let items = JSON.parse(localStorage.getItem('new_items_' + currentUser.id));
-        if (!items || !items.titles) return { titles: [] };
-        return items;
-    } catch(e) {
-        return { titles: [] };
-    }
-}
-function addNewItem(type, id) { 
-    if(!currentUser || type !== 'titles') return;
-    let items = getNewItems();
-    if(!items.titles.includes(id)) items.titles.push(id);
-    localStorage.setItem('new_items_' + currentUser.id, JSON.stringify(items));
-    updateEditProfileBadge();
-}
-function removeNewItem(type, id, dotElement) {
-    if(!currentUser || type !== 'titles') return;
-    let items = getNewItems();
-    items.titles = items.titles.filter(x => x !== id);
-    localStorage.setItem('new_items_' + currentUser.id, JSON.stringify(items));
-    updateEditProfileBadge();
-    if(dotElement) dotElement.style.display = 'none';
-}
-function updateEditProfileBadge() {
-    const badge = document.getElementById("editProfileBadge");
-    const items = getNewItems();
-    if(badge) {
-        badge.style.display = items.titles.length > 0 ? "flex" : "none";
-        badge.textContent = items.titles.length;
-    }
-    const titleDot = document.getElementById("tab-dot-titles");
-    if(titleDot) titleDot.style.display = items.titles.length > 0 ? "inline-block" : "none";
-}
-// -------------------------------------
+// CẬP NHẬT CHẤM ĐỎ & SỐ LƯỢNG THƯ
 function updateMailBadge() {
   const badge = document.getElementById("mailBadge");
-  const dotSys = document.getElementById("dot-sys-mail");
-  const dotChar = document.getElementById("dot-char-mail");
-  
-  const unreadSys = allMails.filter(m => (m.type === 'admin' || m.type === 'reward') && !readMails.includes(m.id)).length;
-  const unreadChar = allMails.filter(m => m.type === 'character' && !readMails.includes(m.id)).length;
-  const totalUnread = unreadSys + unreadChar;
-
+  const unreadCount = allMails.filter(m => !readMails.map(String).includes(String(m.id))).length;
   if (badge) {
-    badge.textContent = totalUnread;
-    badge.style.display = totalUnread > 0 ? "flex" : "none";
+    badge.textContent = unreadCount;
+    badge.style.display = unreadCount > 0 ? "flex" : "none";
   }
-  if (dotSys) dotSys.style.display = unreadSys > 0 ? "block" : "none";
-  if (dotChar) dotChar.style.display = unreadChar > 0 ? "block" : "none";
 }
 
-// 2. HÀM MỞ HÒM THƯ (MỚI THÊM)
+// MỞ HÒM THƯ & HIỂN THỊ DANH SÁCH
 function openMailbox() {
-  switchMailTab(currentMailTab || 'system');
-  
-  // Hiển thị công cụ soạn thư cho Admin
   const adminTools = document.getElementById("adminMailTools");
   if (adminTools) {
-    if (isAdmin) {
-      adminTools.innerHTML = `<button class="pill-btn" style="padding:6px 12px; font-size:0.8rem;" onclick="composeAdminMail()">✍️ Soạn Thư</button>`;
-    } else {
-      adminTools.innerHTML = "";
-    }
+    adminTools.innerHTML = isAdmin ? `<button class="pill-btn" style="padding:4px 10px; font-size:0.75rem;" onclick="composeAdminMail()">✍️ Soạn thư</button>` : "";
   }
-
-  // Ẩn chi tiết thư cũ
-  const mailDetail = document.getElementById("mailDetail");
-  if (mailDetail) mailDetail.style.display = "none";
-  currentOpenMailId = null;
-
+  renderMailList();
   openModal("mailboxModal");
 }
 
-// 3. HÀM CHUYỂN ĐỔI TAB TRONG HÒM THƯ (MỚI THÊM)
-function switchMailTab(tab) {
-  currentMailTab = tab;
-  document.getElementById("tab-sys-mail")?.classList.toggle("active", tab === 'system');
-  document.getElementById("tab-char-mail")?.classList.toggle("active", tab === 'character');
-
+function renderMailList() {
   const listContainer = document.getElementById("mailList");
   if (!listContainer) return;
 
-  let filtered = [];
-  if (tab === 'system') {
-    filtered = allMails.filter(m => m.type === 'admin' || m.type === 'reward');
-  } else {
-    filtered = allMails.filter(m => m.type === 'character');
-  }
-
-  if (filtered.length === 0) {
-    listContainer.innerHTML = `<div style="text-align:center; color:#8797a9; padding:20px; font-size:0.85rem;">Chưa có thư nào ở danh mục này.</div>`;
+  if (allMails.length === 0) {
+    listContainer.innerHTML = `<div style="text-align:center; color:#8797a9; padding:30px; font-size:0.85rem;">Hòm thư trống.</div>`;
     return;
   }
 
-  listContainer.innerHTML = filtered.map(m => {
-    const isUnread = !readMails.includes(m.id);
+  listContainer.innerHTML = allMails.map(m => {
+    const isUnread = !readMails.map(String).includes(String(m.id));
+    const mailBodyContent = String(m.body || m.content || m.message || "");
+    
+    // Nút nhận danh hiệu nếu là thư tri ân
+    let actionHtml = "";
+    if (String(m.id) === 'auto_reward_50') {
+      const hasClaimed = currentProfile?.owned_titles?.includes('diep_khuc');
+      actionHtml = hasClaimed 
+        ? `<div style="text-align:center; margin-top:12px;"><button class="pill-btn reset" disabled>Đã nhận danh hiệu</button></div>`
+        : `<div style="text-align:center; margin-top:12px;"><button class="auth-submit" style="width:auto; padding:8px 20px;" onclick="claimRewardTitle('diep_khuc', 'Điệp Khúc Bất Tận')">Nhận Danh Hiệu</button></div>`;
+    }
+    
+// Nút Chỉnh sửa & Thu hồi cho ADMIN
+    if (isAdmin && (m.type === 'admin' || m.sender === 'Yuna')) {
+      actionHtml += `
+        <div class="mail-admin-actions">
+          <button class="mail-btn-action" onclick="event.stopPropagation(); editAdminMail('${m.id}')">✏️ Chỉnh sửa</button>
+          <button class="mail-btn-action del" onclick="event.stopPropagation(); deleteAdminMail('${m.id}')">🗑️ Thu hồi</button>
+        </div>`;
+    }
+
     return `
-      <div class="mail-item ${isUnread ? 'unread' : ''}" id="mail-item-${m.id}" onclick="viewMail('${m.id}')">
-        <span class="mail-dot"></span>
-        <div style="flex:1; min-width:0;">
-          <div class="mail-title">${escapeHtml(m.title)}</div>
+      <div class="mail-card ${isUnread ? 'unread' : ''}" id="mail-card-${m.id}">
+        <div class="mail-header-click" onclick="toggleMailAccordion('${m.id}')">
+          <div class="mail-top-row">
+            <span class="mail-title">${escapeHtml(m.title)}</span>
+            ${isUnread ? `<span class="mail-status-tag" id="tag-unread-${m.id}">Chưa đọc</span>` : ''}
+          </div>
           <div class="mail-sender">${escapeHtml(m.sender || 'Hệ thống')} • ${formatDate(m.time)}</div>
+        </div>
+        <div class="mail-card-body">
+          ${escapeHtml(mailBodyContent.trim())}
+          ${actionHtml}
         </div>
       </div>
     `;
   }).join("");
+}
+
+// BẬT / TẮT CHI TIẾT TỪNG THƯ (ACCORDION)
+async function toggleMailAccordion(id) {
+  id = String(id);
+  const card = document.getElementById("mail-card-" + id);
+  if (!card) return;
+
+  card.classList.toggle("open");
+
+  // Nếu chưa đọc -> đánh dấu đã đọc ngay lập tức
+  if (!readMails.map(String).includes(id)) {
+    readMails.push(id);
+    localStorage.setItem('read_mails_' + (currentUser ? currentUser.id : 'guest'), JSON.stringify(readMails));
+    if (currentUser) {
+      try {
+        await db.from("profiles").update({ read_mails: readMails }).eq("id", currentUser.id);
+        if (currentProfile) currentProfile.read_mails = readMails;
+      } catch (e) {}
+    }
+    card.classList.remove("unread");
+    const tag = document.getElementById("tag-unread-" + id);
+    if (tag) tag.remove();
+    updateMailBadge();
+  }
+}
+
+// ĐÁNH DẤU TẤT CẢ ĐÃ ĐỌC
+async function markAllMailsAsRead() {
+  readMails = allMails.map(m => String(m.id));
+  localStorage.setItem('read_mails_' + (currentUser ? currentUser.id : 'guest'), JSON.stringify(readMails));
+  if (currentUser) {
+    try {
+      await db.from("profiles").update({ read_mails: readMails }).eq("id", currentUser.id);
+      if (currentProfile) currentProfile.read_mails = readMails;
+    } catch (e) {}
+  }
+  document.querySelectorAll(".mail-card").forEach(c => c.classList.remove("unread"));
+  document.querySelectorAll(".mail-status-tag").forEach(t => t.remove());
+  updateMailBadge();
+  toast("Đã đánh dấu tất cả là đã đọc");
 }
 
 async function loadMailbox() {
@@ -4663,14 +4647,12 @@ async function loadMailbox() {
   allMails = (data || []).map(m => {
     try { 
       const content = JSON.parse(m.content); 
-      const mailType = content.sender === "Yuna" ? 'admin' : 'character';
-      // Đảm bảo id luôn là dạng chuỗi và body luôn lấy được nội dung dù lưu dưới bất kỳ tên biến nào
       return { 
         id: String(m.id), 
         ...content, 
         body: content.body || content.content || content.message || "", 
         time: m.created_at, 
-        type: mailType 
+        type: 'admin' 
       }; 
     } 
     catch(e) { 
@@ -4693,112 +4675,29 @@ async function loadMailbox() {
   if (currentUser) {
     const { count } = await db.from("comments").select("*", { count: 'exact', head: true }).eq("user_id", currentUser.id);
     if (count >= 50) {
-      allMails.push({ // Dùng push thay vì unshift để có thể sort lại
+      allMails.push({
         id: 'auto_reward_50', 
         title: "Phần thưởng Tri Ân từ Tuyết Trắng", 
         sender: "Yuna", 
-        time: "2024-01-01T00:00:00.000Z", // Sửa lỗi 2: Fix thời gian cũ để không trồi lên đầu bảng
+        time: "2024-01-01T00:00:00.000Z",
         type: 'reward',
         body: "Thân gửi Kẻ Mộng Mơ vừa đi qua bão tuyết,\n\nGiữa vạn dặm sương mù và cái lạnh khắc nghiệt của mùa đông, bạn không chỉ là một lữ khách ghé ngang, mà đã chọn dừng bước để sưởi ấm cho vùng đất này. Từng dấu chân kiên nhẫn bạn để lại trên nền tuyết trắng, từng sự đồng hành thầm lặng đã hòa quyện lại, kết tinh rực rỡ thành 'Điệp Khúc Bất Tận'.\n\nTrong bất kỳ bản tình ca nào, điệp khúc luôn là giai điệu da diết nhất và vương vấn mãi trong tâm trí. Danh hiệu này chính là sự tri ân chân thành nhất cho ngọn lửa bạn đã thắp lên, xua tan đi màn đêm cô độc và giữ cho những giấc mơ của chúng ta không bao giờ bị lãng quên.\n\nCảm ơn bạn vì đã kiên trì đồng hành cùng Bản tình ca ngày đông. Miễn là bạn còn mơ mộng, bản tình ca này sẽ vì bạn mà mãi mãi cất lời."
       });
     }
   }
-  // Sắp xếp lại toàn bộ thư theo thời gian (từ mới nhất đến cũ nhất)
   allMails.sort((a, b) => new Date(b.time) - new Date(a.time));
   updateMailBadge();
 }
 
-let currentOpenMailId = null;
-
-async function viewMail(id) {
-  id = String(id); // Ép kiểu ID thành chuỗi để tránh lỗi so sánh
-  const mailDetailBox = document.getElementById("mailDetail");
-  
-  if (String(currentOpenMailId) === id && mailDetailBox.style.display === "block") {
-    mailDetailBox.style.display = "none";
-    document.querySelectorAll(".mail-item").forEach(el => el.classList.remove("active-mail"));
-    currentOpenMailId = null;
-    return;
-  }
-  
-  currentOpenMailId = id;
-  // Tìm thư theo String ID để khớp 100%
-  const m = allMails.find(x => String(x.id) === id); 
-  if(!m) return;
-  
-  document.querySelectorAll(".mail-item").forEach(el => el.classList.remove("active-mail"));
-  document.getElementById("mail-item-" + id)?.classList.add("active-mail");
-  
-  const strId = String(id);
-  if (!readMails.map(String).includes(strId)) {
-    readMails.push(strId);
-    localStorage.setItem('read_mails_' + (currentUser ? currentUser.id : 'guest'), JSON.stringify(readMails));
-    if(currentUser) {
-      try {
-        await db.from("profiles").update({ read_mails: readMails }).eq("id", currentUser.id);
-        if(currentProfile) currentProfile.read_mails = readMails;
-      } catch(e) {}
-    }
-    document.getElementById("mail-item-" + id)?.classList.remove("unread");
-    updateMailBadge();
-  }
-
-  document.getElementById("mDetailTitle").textContent = m.title || "Không có tiêu đề";
-  document.getElementById("mDetailSender").textContent = "Người gửi: " + (m.sender || "Hệ thống");
-  document.getElementById("mDetailTime").textContent = formatDate(m.time);
-  
-  const actionDiv = document.getElementById("mDetailAction");
-  let actionHtml = "";
-  
-  // Đảm bảo luôn lấy được nội dung thư dù ở dạng nào
-  const mailBodyContent = String(m.body || m.content || m.message || "");
-
-  if(String(m.id) === 'auto_reward_50') {
-    const badgeUI = `<div style="text-align:center; margin: 25px 0 15px;"><span class="badge diep-khuc" style="font-size:1.1rem; padding: 10px 22px;">Điệp Khúc Bất Tận</span></div>`;
-    document.getElementById("mDetailBody").innerHTML = escapeHtml(mailBodyContent).replace(/\n/g, '<br>') + badgeUI;
-    
-    const hasClaimed = currentProfile?.owned_titles?.includes('diep_khuc');
-    if(hasClaimed) {
-      actionHtml += `<button class="pill-btn reset" disabled style="width: auto; padding: 10px 25px;">Đã nhận</button>`;
-    } else {
-      actionHtml += `<button class="auth-submit" style="width: auto; padding: 10px 25px;" onclick="claimRewardTitle('diep_khuc', 'Điệp Khúc Bất Tận')">Nhận Danh Hiệu</button>`;
-    }
-  } else {
-    document.getElementById("mDetailBody").innerHTML = escapeHtml(mailBodyContent).replace(/\n/g, '<br>');
-  }
-  
-  if (isAdmin && (m.type === 'admin' || m.sender === 'Yuna')) {
-    actionHtml += `<button class="pill-btn" style="background:#fee2e2; color:#dc2626;" onclick="deleteAdminMail('${m.id}')">🗑️ Thu hồi thư</button>`;
-  }
-  
-  actionDiv.innerHTML = actionHtml;
-  mailDetailBox.style.display = "block";
-  setTimeout(() => {
-    mailDetailBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, 50);
-}
-
-async function claimRewardTitle(tid, tname) {
-  if(!currentUser || !currentProfile) return;
-  let ownedT = currentProfile.owned_titles || [];
-  if(!ownedT.includes(tid)) {
-    ownedT.push(tid);
-    await db.from("profiles").update({ owned_titles: ownedT }).eq("id", currentUser.id);
-    currentProfile.owned_titles = ownedT;
-    
-    addNewItem('titles', tid);
-    
-    document.getElementById("congratsImg").style.display = "none";
-    document.querySelector(".congrats-text").innerHTML = `Chúc mừng bạn đã nhận được<br><span style="font-size:1.6rem; color:#fff; text-shadow: 0 0 15px #79ACD9;">Danh hiệu "${tname}"</span>!`;
-    document.getElementById("congratsModal").style.display = "flex";
-    
-    document.getElementById("mDetailAction").innerHTML = `<button class="pill-btn reset" disabled style="width: auto; padding: 10px 25px;">Đã nhận</button>`;
-  }
-}
+let editingMailId = null;
 
 function composeAdminMail() {
+  editingMailId = null;
   document.getElementById("adminMailTitle").value = "";
   document.getElementById("adminMailBody").value = "";
+  document.querySelector("#composeMailModal h2").textContent = "Soạn Thư Hệ Thống";
+  document.querySelector("#composeMailModal .auth-submit").textContent = "Gửi Thư";
+  
   const senderSelect = document.getElementById("adminMailSender");
   let optionsHtml = `<option value="Yuna">Yuna</option>`;
   CHARS.forEach(c => {
@@ -4809,6 +4708,21 @@ function composeAdminMail() {
   openModal("composeMailModal");
 }
 
+function editAdminMail(mailId) {
+  const m = allMails.find(x => String(x.id) === String(mailId));
+  if (!m) return;
+  editingMailId = String(mailId);
+
+  composeAdminMail();
+  editingMailId = String(mailId);
+  document.querySelector("#composeMailModal h2").textContent = "Chỉnh Sửa Thư";
+  document.querySelector("#composeMailModal .auth-submit").textContent = "Lưu Chỉnh Sửa";
+  
+  document.getElementById("adminMailTitle").value = m.title || "";
+  document.getElementById("adminMailSender").value = m.sender || "Yuna";
+  document.getElementById("adminMailBody").value = m.body || m.content || "";
+}
+
 async function sendAdminMail() {
   const title = document.getElementById("adminMailTitle").value.trim();
   const sender = document.getElementById("adminMailSender").value.trim();
@@ -4816,12 +4730,30 @@ async function sendAdminMail() {
   
   if(!title || !sender || !body) return toast("Vui lòng điền đầy đủ thông tin!");
   const mailData = JSON.stringify({ title, sender, body });
-const {error} = await db.from("comments").insert({ char_id: 'ADMIN_MAIL', content: mailData, user_id: currentUser.id, is_admin: true, created_at: new Date().toISOString() });
   
-  if(error) { toast("Lỗi: " + error.message); } 
-  else { 
-    toast("Đã gửi thư hệ thống!"); closeModal("composeMailModal");
-    loadMailbox().then(() => { if (document.getElementById("mailboxModal").classList.contains("show")) openMailbox(); });
+  if (editingMailId) {
+    // Lưu thư đã sửa
+    const {error} = await db.from("comments").update({ content: mailData }).eq("id", editingMailId);
+    if(error) { toast("Lỗi: " + error.message); }
+    else {
+      toast("Đã cập nhật thư!");
+      closeModal("composeMailModal");
+      await loadMailbox();
+      renderMailList();
+      // Giữ mở lại thư vừa sửa
+      const card = document.getElementById("mail-card-" + editingMailId);
+      if(card) card.classList.add("open");
+    }
+  } else {
+    // Gửi thư mới
+    const {error} = await db.from("comments").insert({ char_id: 'ADMIN_MAIL', content: mailData, user_id: currentUser.id, is_admin: true, created_at: new Date().toISOString() });
+    if(error) { toast("Lỗi: " + error.message); } 
+    else { 
+      toast("Đã gửi thư hệ thống!"); 
+      closeModal("composeMailModal");
+      await loadMailbox();
+      renderMailList();
+    }
   }
 }
 
@@ -5209,20 +5141,20 @@ function toggleMenuDropdown(e, btn) {
 
     // 2. Nếu menu chưa mở -> mở lên; nếu đang mở -> đóng lại (toggle)
     if (!isCurrentlyShowing) {
-        content.classList.add('show');
+        if (content.id === "tagFilterMenu") renderTagFilterMenu();        content.classList.add('show');
     }
 }
 
-// 3. Click ra ngoài bất kỳ vùng trống nào trên màn hình -> Đóng toàn bộ menu
+// 3. Click ra ngoài -> Đóng toàn bộ menu
 document.addEventListener('click', () => {
     document.querySelectorAll('.dropdown-content.show, .tag-dropdown-content.show').forEach(el => el.classList.remove('show'));
 });
 
-  // ==========================================
-// LOGIC STICKER, RÚT GỌN CMT, TABS & BẢNG XẾP HẠNG
-// ==========================================
+  // ===============
+  // LOGIC STICKER, RÚT GỌN CMT, TABS & BẢNG XẾP HẠNG
+// =================
 
-// 1. LOGIC STICKER (15 ảnh sticker bạn tự lưu tên từ sticker1.png đến sticker15.png trong thư mục images)
+// 1. LOGIC STICKER
 const STICKERS = Array.from({length: 15}, (_, i) => `images/sticker${i+1}.png`);
 const selectedStickersMap = {};
 
@@ -5244,7 +5176,6 @@ function toggleStickerPicker(inputId) {
 }
 
 function selectSticker(inputId, url) {
-  // Xóa ảnh file nếu có
   removeCommentImage(inputId);
   
   selectedStickersMap[inputId] = url;
@@ -5267,7 +5198,7 @@ function removeSticker(inputId) {
   }
 }
 
-// 2. LOGIC RÚT GỌN CHỮ VÀ BÌNH LUẬN
+// 2. RÚT GỌN CHỮ VÀ BÌNH LUẬN
 function toggleCmtText(btn) {
   const wrap = btn.parentElement;
   const shortEl = wrap.querySelector('.text-short');
@@ -5297,7 +5228,7 @@ function toggleReplies(id, count) {
   }
 }
 
-// 3. LOGIC TABS CHI TIẾT & BẢNG XẾP HẠNG
+// 3. TABS CHI TIẾT & BẢNG XẾP HẠNG
 function switchAppTab(tabId) {
   document.querySelectorAll('.app-tab-btn').forEach(btn => btn.classList.remove('active'));
   document.querySelectorAll('.app-tab-content').forEach(content => content.classList.remove('active'));
@@ -5343,7 +5274,7 @@ const leaderboardData = data.map(d => {
   // Render Top 3
   let html = `<div class="lb-top3-container">`;
   
-  // Sắp xếp thứ tự hiển thị Top 2 - Top 1 - Top 3 cho đẹp giống ảnh
+  // Sắp xếp thứ tự hiển thị Top 2 - Top 1 - Top 3
   const top2 = leaderboardData[1];
   const top1 = leaderboardData[0];
   const top3 = leaderboardData[2];
@@ -5353,7 +5284,7 @@ const leaderboardData = data.map(d => {
   if(top3) html += renderTopCard(top3, 3);
   html += `</div>`;
 
-  // Render từ Top 4 trở đi
+  // Render từ Top 4
   if (leaderboardData.length > 3) {
     html += `<div style="background:#fff; border-radius:16px; overflow:hidden; border:1px solid #f0f6fb; margin: 0 16px;">`;
     for(let i = 3; i < leaderboardData.length; i++) {
@@ -5389,7 +5320,7 @@ function renderTopCard(user, rank) {
       <!-- Avatar & Khung & Vương Miện -->
       <div class="avatar-wrapper-relative" style="width:${rank === 1 ? '64px' : '52px'}; height:${rank === 1 ? '64px' : '52px'}; margin-bottom: 8px;">
          
-         <!-- Vương miện đè lên góc trên ở giữa -->
+         <!-- Vương miện -->
          <div style="position: absolute; top: ${rank === 1 ? '-18px' : '-14px'}; left: 50%; transform: translateX(-50%); font-size: ${rank === 1 ? '1.8rem' : '1.3rem'}; z-index: 10; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));">
             ${crowns[rank]}
          </div>
@@ -5423,6 +5354,43 @@ function togglePassGuideImage() {
     box.style.display = "block";
     txt.innerHTML = "<u>Thu gọn ảnh ▴</u>";
   }
+}
+
+function updateEditProfileBadge() {
+  const badge = document.getElementById("editProfileBadge");
+  const newItems = getNewItems();
+  const count = (newItems.titles || []).length;
+  if (badge) {
+    badge.textContent = count;
+    badge.style.display = count > 0 ? "flex" : "none";
+  }
+  const tabDot = document.getElementById("tab-dot-titles");
+  if(tabDot) tabDot.style.display = count > 0 ? "inline-block" : "none";
+}
+
+function getNewItems() {
+  if(!currentUser) return { titles: [] };
+  try { return JSON.parse(localStorage.getItem('new_items_' + currentUser.id)) || { titles: [] }; } 
+  catch(e) { return { titles: [] }; }
+}
+
+function removeNewItem(type, id, dotElement) {
+  if(!currentUser) return;
+  let items = getNewItems();
+  items.titles = (items.titles || []).filter(x => x !== id);
+  localStorage.setItem('new_items_' + currentUser.id, JSON.stringify(items));
+  updateEditProfileBadge();
+  if(dotElement) dotElement.style.display = 'none';
+}
+
+async function claimRewardTitle(tid, tname) {
+  if(!currentUser) return;
+  let owned = currentProfile?.owned_titles || [];
+  if(!owned.includes(tid)) owned.push(tid);
+  await db.from("profiles").update({ owned_titles: owned }).eq("id", currentUser.id);
+  if(currentProfile) currentProfile.owned_titles = owned;
+  toast("Chúc mừng bạn nhận được danh hiệu: " + tname);
+  renderMailList();
 }
 </script>
 </body>
