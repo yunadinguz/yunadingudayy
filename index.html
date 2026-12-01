@@ -294,13 +294,13 @@
 }
 
 .intro-moon {
-  font-size: clamp(18px, 4.5vw, 24px);
-  display: inline-block;
-  margin-bottom: 2px;
-  background: linear-gradient(180deg, #ffffff 30%, #d8ecfa 65%, #6ea8db 100%);
+  font-size: clamp(20px, 5vw, 26px);
+  display: block;
+  margin: -10px auto 14px;
+  background: linear-gradient(180deg, #ffffff 20%, #6bc1ff 60%, #1565c0 100%);
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 0 3px #8ec3f2) drop-shadow(0 1px 5px rgba(74, 137, 194, 0.6));
+  filter: drop-shadow(0 0 6px #64b5f6);
 }
 
 .intro-title {
@@ -311,32 +311,35 @@
   align-items: center;
   gap: 0px;
   margin: 0;
-  line-height: 1.06;
+  line-height: 1.18;
+  overflow: visible;
 }
 
 /* 2. CHỮ WINTER SERENADE */
 .intro-winter {
   font-family: 'Cinzel Decorative', serif !important;
-  font-size: clamp(2.1rem, 7.8vw, 2.85rem);
+  font-size: clamp(2.45rem, 9.2vw, 3.4rem);
   font-weight: 900 !important;
   letter-spacing: 4px;
-  background: linear-gradient(180deg, #ffffff 35%, #d8ecfa 70%, #6ea8db 100%);
+  background: linear-gradient(180deg, #2fa4f5 0%, #1970e7 50%, #093f9c 100%);
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 0 3px #8ec3f2) drop-shadow(0 1px 5px rgba(74, 137, 194, 0.6));
+  filter: none !important; /* Xóa sạch bóng mờ */
   display: block;
+  padding: 0 16px 12px 16px;
+  margin-bottom: -8px;
+  overflow: visible;
 }
 
 .intro-serenade {
   font-family: 'Cinzel Decorative', serif !important;
-  font-size: clamp(2.5rem, 9.4vw, 3.5rem);
+  font-size: clamp(2.95rem, 11vw, 4.2rem);
   font-weight: 900 !important;
   letter-spacing: 3px;
-  background: linear-gradient(180deg, #ffffff 35%, #d8ecfa 70%, #6ea8db 100%);
+  background: linear-gradient(180deg, #2fa4f5 0%, #1970e7 50%, #093f9c 100%);
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
-  /* Thu hẹp phạm vi loang gọn gàng ôm sát viền chữ */
-  filter: drop-shadow(0 0 4px #8ec3f2) drop-shadow(0 1px 6px rgba(74, 137, 194, 0.6));
+  filter: none !important; /* Xóa sạch bóng mờ */
   display: block;
 }
 
@@ -359,34 +362,6 @@
   font-size: 13px;
   color: #ffffff;
   text-shadow: 0 0 4px #7eb8e8;
-}
-
-.intro-sub {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 0.88rem;
-  color: #1a3c61;
-  line-height: 1.6;
-  margin: 0 auto 10px;
-  max-width: 90%;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
-}
-
-.intro-body-text {
-  font-size: 0.86rem;
-  color: #1a3c61;
-  line-height: 1.65;
-  margin: 0 auto;
-  max-width: 90%;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
-}
-.intro-body-text p { margin: 4px 0; }
-.intro-body-text b { 
-  font-family: var(--serif);
-  font-weight: 800;
-  color: #123d68;
-  text-shadow: 0 0 3px #8ec3f2, 0 0 5px rgba(110, 168, 219, 0.45);
-  font-size: 0.95rem;
 }
 
 /* 3. KHỐI LỤC GIÁC */
@@ -432,16 +407,44 @@
   white-space: nowrap;
 }
 
+.intro-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #245888;
+  line-height: 1.6;
+  margin: 0 auto 10px;
+  max-width: 90%;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.intro-body-text {
+  font-size: 0.86rem;
+  color: #245888;
+  line-height: 1.65;
+  margin: 0 auto;
+  max-width: 90%;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+.intro-body-text p { margin: 4px 0; }
+.intro-body-text b { 
+  font-family: var(--serif);
+  font-weight: 800;
+  color: #123d68;
+  text-shadow: 0 0 3px #8ec3f2, 0 0 5px rgba(110, 168, 219, 0.45);
+  font-size: 0.95rem;
+}
+
 .intro-tip {
-  font-size: 0.72rem;
-  color: #0c2748;
+  font-size: 0.66rem;
+  color: #728ea8;
   margin-top: 10px;
   margin-bottom: 2px;
   padding: 0 14px;
   letter-spacing: 0.3px;
   font-style: italic;
-  font-weight: 700;
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.75);
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
 }
 
 /* MAIN LAYOUT */
@@ -464,7 +467,6 @@
   will-change: transform;
 }
 
-/* Đảm bảo toàn bộ chữ, menu, card nhân vật luôn nổi rõ nét bên trên lớp nền mờ */
 .main-background > * {
   position: relative;
   z-index: 1;
@@ -1392,7 +1394,7 @@ white-space: nowrap;
 .mail-status-tag { font-size: 0.72rem; color: #e53e3e; font-weight: 700; display: flex; align-items: center; gap: 4px; }
 .mail-status-tag::before { content: "•"; font-size: 1.1rem; line-height: 0; }
 .mail-sender { color: #8797a9; font-size: 0.78rem; }
-.mail-card-body { display: none; padding: 10px 14px 10px; border-top: 1px dashed #dceaf5; background: #fafcff; font-size: 0.86rem; line-height: 1.5; color: var(--navy); white-space: pre-wrap; word-break: break-word; animation: fadeInView 0.25s ease; }
+.mail-card-body { display: none; padding: 10px 14px 6px; border-top: 1px dashed #dceaf5; background: #fafcff; font-size: 0.86rem; line-height: 1.5; color: var(--navy); white-space: pre-wrap; word-break: break-word; animation: fadeInView 0.25s ease; }
 .mail-admin-actions { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e1edf7; }
 .mail-btn-action { border: 0; background: #edf5fc; color: #214e76; padding: 6px 14px; border-radius: 14px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
 .mail-btn-action:hover { background: #dceaf5; }
@@ -1817,6 +1819,7 @@ body.modal-open #snow-container { display: none !important; }
     flex-wrap: nowrap !important;
     line-height: 1.2 !important;
     margin-top: 0 !important;
+    overflow: visible !important;
 }
 .word-winter, .word-serenade {
     font-size: clamp(1.2rem, 5vw, 1.65rem) !important;
@@ -1825,6 +1828,13 @@ body.modal-open #snow-container { display: none !important; }
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     white-space: nowrap !important;
+    display: inline-block !important;
+    overflow: visible !important;
+}
+.word-winter {
+    padding-right: 10px !important;
+    padding-bottom: 4px !important; 
+    margin-right: -4px !important;
 }
 
 .glass-close, .close-modal {
@@ -1999,13 +2009,13 @@ body.modal-open #snow-container { display: none !important; }
 <header class="x-header-container">
 <img class="x-banner" src="images/snow.gif" alt="Snow Banner">
 <div class="x-profile-row">
-<img src="images/avatar.jpg" class="x-avatar" alt="Winter Serenade.">
+<img src="images/avatar.jpg" class="x-avatar" alt="Winter Serenade">
 <div class="x-info" style="position: relative;">
 <h1 class="x-name">
     <span class="word-winter">WINTER</span>
-    <span class="word-serenade gradient-title">SERENADE.</span>
+    <span class="word-serenade gradient-title">SERENADE</span>
 </h1>
-<div class="x-friends" style="font-family: var(--serif); font-size: 0.68rem; color: #5f7a96; font-style: italic; margin: 1px 0 3px;">until winter fades away...</div>
+<div class="x-friends" style="font-family: var(--serif); font-size: 0.68rem; color: #5f7a96; font-style: italic; margin: 1px 0 3px;">Tôi vẫn mong người được an yên, dẫu ở nơi nào.</div>
 <button class="tea-btn-pill" onclick="openModal('teaDonateModal')">
   <span>☕</span> Gửi tách trà ấm
 </button>
@@ -4592,10 +4602,7 @@ function renderMailList() {
           </div>
           <div class="mail-sender">${escapeHtml(m.sender || 'Hệ thống')} • ${formatDate(m.time)}</div>
         </div>
-        <div class="mail-card-body">
-          ${escapeHtml(mailBodyContent.trim())}
-          ${actionHtml}
-        </div>
+        <div class="mail-card-body">${escapeHtml(mailBodyContent.trim())}${actionHtml}</div>
       </div>
     `;
   }).join("");
