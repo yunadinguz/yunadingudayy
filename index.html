@@ -837,7 +837,15 @@ white-space: nowrap;
 .app-shell{width:min(540px,100%);height:92vh;margin:auto;background:#f5faff;border-radius:30px 30px 0 0;overflow:hidden;position:relative;box-shadow:0 -15px 45px rgba(0,0,0,.22);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .app-view.show .app-shell{transform:translateY(0)}
 .app-scroll{overflow-y:auto;flex:1;padding-bottom:90px}
-.app-close{position:absolute;z-index:20;top:12px;left:12px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.app-close{
+  position:absolute; z-index:20; top:12px; right:12px; left:auto;
+  width:36px; height:36px; border:0; border-radius:50%;
+  background:rgba(255,255,255,.95); color:#1e293b; font-size:22px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.12); cursor:pointer;
+  transition:transform .2s, background .2s;
+}
+.app-close:hover{ background:#ffffff; transform:scale(1.08); }
 .app-hero{position:relative}.app-hero img{display:block;width:100%;height:310px;object-fit:cover;border-radius:0 0 28px 28px}
 
 .app-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1140,8 +1148,15 @@ white-space: nowrap;
   box-sizing: border-box;
 }
 .spotify-modal.show .spotify-card { transform: scale(1); }
-.spotify-close { position: absolute; top: 14px; right: 16px; border: 0; background: transparent; color: #748293; font-size: 26px; cursor: pointer; transition: .2s; z-index: 10; line-height: 1; }
-.spotify-close:hover { color: var(--navy); }
+.spotify-close {
+  position:absolute; top:12px; right:12px; z-index:10;
+  width:36px; height:36px; border:0; border-radius:50%;
+  background:rgba(255,255,255,.95); color:#1e293b; font-size:22px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.12); cursor:pointer;
+  transition:transform .2s, background .2s;
+}
+.spotify-close:hover { background:#ffffff; transform:scale(1.08); }
 
 /* Header Music Box */
 .sp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-right: 25px; gap: 5px; flex-shrink: 0 !important; }
@@ -1830,18 +1845,16 @@ body.modal-open #snow-container { display: none !important; }
     white-space: nowrap !important;
 }
 
-.glass-close{
-  position:absolute; top:12px; right:12px; z-index:30;
-  width:34px; height:34px; padding:0 0 2px;
+.glass-close, .close-modal {
+  position:absolute; top:12px; right:12px; z-index:100;
+  width:36px; height:36px; padding:0 0 2px; border:0; border-radius:50%;
+  background:rgba(255,255,255,.95); color:#1e293b; font-size:22px; line-height:1;
   display:flex; align-items:center; justify-content:center;
-  border-radius:50%;
-  border:1px solid rgba(255,255,255,.9);
-  background:rgba(240,247,255,.88);
-  color:#033E8C; font-size:22px; line-height:1;
-  box-shadow:0 2px 8px rgba(3,62,140,.15);
-  transition:transform .15s;
+  box-shadow:0 2px 8px rgba(0,0,0,.12); cursor:pointer;
+  transition:transform .2s, background .2s;
 }
-.glass-close:active{ transform:scale(.88); }
+.glass-close:hover, .close-modal:hover { background:#ffffff; transform:scale(1.08); }
+.glass-close:active, .close-modal:active { transform:scale(.92); }
 
   /* ===== GIẢM LAG ===== */
 .search-box, .filter-btn-glass { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -2342,7 +2355,7 @@ body.modal-open #snow-container { display: none !important; }
 <!-- Modal Hòm Thư -->
 <div id="mailboxModal" class="custom-modal">
   <div class="modal-box" style="width: min(500px, 94%); max-height: 80vh; display: flex; flex-direction: column;">
-    <button class="glass-close" onclick="closeModal('wechatModal')">×</button>
+    <button class="glass-close" onclick="closeModal('mailboxModal')">×</button>
     <h2 style="margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">Hòm Thư</h2>
     
 <div class="mail-tabs">
