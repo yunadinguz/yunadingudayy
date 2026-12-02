@@ -1986,20 +1986,30 @@ body.modal-open #snow-container { display: none !important; }
   padding: 2px 4px;
 }
 .cert-dob-wrap {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: #6d5b45;
   margin-top: 3px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
 }
 .cert-dob-input {
-  border: none;
-  border-bottom: 1px dashed #8a6d3b;
-  background: transparent;
-  width: 75px;
-  text-align: center;
-  font-family: inherit;
-  font-size: 0.75rem;
-  outline: none;
-  color: #2b2317;
+  width: 55px !important;
+  height: auto !important;
+  padding: 0 2px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-bottom: 1px dashed #8a6d3b !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  text-align: center !important;
+  font-family: inherit !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  outline: none !important;
+  color: #2b2317 !important;
+  box-shadow: none !important;
 }
 
 /* Lời thề nguyện chung ở giữa */
@@ -2782,7 +2792,7 @@ body.modal-open #snow-container { display: none !important; }
             </div>
             <div class="cert-name-row">
               <span id="certGroomName">Chọn nhân vật</span>
-              <button class="cert-edit-btn" onclick="openSelectCharWedding()" title="Chọn nhân vật">✎</button>
+              <button class="cert-edit-btn" data-html2canvas-ignore="true" onclick="openSelectCharWedding()" title="Chọn nhân vật">✎</button>
             </div>
             <div class="cert-dob-wrap">Ngày sinh: <b id="certGroomDob">--/--</b></div>
           </div>
@@ -2823,7 +2833,7 @@ body.modal-open #snow-container { display: none !important; }
             <div class="cert-sign-title">Chữ ký của Cô dâu</div>
             <div class="cert-sign-canvas-wrap">
               <canvas id="userSignCanvas" width="160" height="55"></canvas>
-              <button class="cert-clear-sign" onclick="clearSignatureCanvas()">✕ Ký lại</button>
+              <button class="cert-clear-sign" data-html2canvas-ignore="true" onclick="clearSignatureCanvas()">✕ Ký lại</button>
             </div>
           </div>
         </div>
@@ -5917,12 +5927,18 @@ function previewBrideAvatar(e) {
 
 async function generateWeddingCertificateImage() {
   if (!selectedWeddingChar) {
-    return toast("Vui lòng chọn nhân vật bằng biểu tượng cây bút trước!");
+    return toast("Vui lòng chọn nhân vật!");
   }
   
   const btn = document.getElementById("btnConfirmWedding");
+  const clearSignBtn = document.querySelector(".cert-clear-sign");
+  const editPencilBtn = document.querySelector(".cert-edit-btn");
+
   btn.textContent = "Đang kết duyên...";
   btn.disabled = true;
+
+  if (clearSignBtn) clearSignBtn.style.visibility = "hidden";
+  if (editPencilBtn) editPencilBtn.style.visibility = "hidden";
 
   try {
     const certArea = document.getElementById("weddingCertPrintArea");
@@ -5945,6 +5961,9 @@ async function generateWeddingCertificateImage() {
   } catch (err) {
     toast("Lỗi tạo ảnh: " + err.message);
   } finally {
+    // Phục hồi lại nút trên giao diện
+    if (clearSignBtn) clearSignBtn.style.visibility = "visible";
+    if (editPencilBtn) editPencilBtn.style.visibility = "visible";
     btn.textContent = "TÔI ĐỒNG Ý";
     btn.disabled = false;
   }
